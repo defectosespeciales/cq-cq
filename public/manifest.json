@@ -1,0 +1,70 @@
+{
+  "name": "CQ-CQ",
+  "short_name": "CQ-CQ",
+  "start_url": "../",
+  "icons": [
+    {
+      "src": "web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "web-app-manifest-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "web-app-manifest-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "display": "standalone",
+  "id": "CQ-CQ",
+  "description": "Transmite, aprende y decodifica código Morse en tiempo real con un manipulador virtual, codificador de texto y reproducción sincronizada.",
+  "dir": "auto",
+  "lang": "es",
+  "orientation": "portrait",
+  "display_override": [
+    "standalone",
+    "window-controls-overlay"
+  ],
+  "categories": [
+    "education",
+    "utilities"
+  ],
+  "screenshots": [
+    {
+      "src": "CQ-CQ-Screenshot1.png",
+      "sizes": "1440x3040",
+      "type": "image/png",
+      "platform": "narrow",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "CQ-CQ-Screenshot2.png",
+      "sizes": "1440x3040",
+      "type": "image/png",
+      "platform": "narrow",
+      "form_factor": "narrow"
+    },
+    {
+      "src": "CQ-CQ-Screenshot3.png",
+      "sizes": "1440x3040",
+      "type": "image/png",
+      "platform": "narrow",
+      "form_factor": "narrow"
+    }
+  ]
+}

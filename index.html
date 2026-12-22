@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CQ-CQ | Aplicación de Código Morse</title>
+
+    <meta name="description" content="CQ-CQ es una aplicación web de código Morse con manipulador virtual, decodificador en tiempo real, codificador de texto, reproducción de audio y ajustes de WPM, frecuencia y volumen.">
+
+    <meta name="keywords" content="código morse, morse, radioafición, ham radio, CW, telegrafía, decodificador morse, traductor morse, Web Audio API, CQ-CQ">
+
+    <meta name="author" content="DFX">
+    <meta name="robots" content="index,follow">
+    <meta name="theme-color" content="#0d0d0d">
+    <meta name="color-scheme" content="dark">
+
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="CQ-CQ">
+    <meta property="og:title" content="CQ-CQ — Aplicación de Código Morse">
+    <meta property="og:description" content="Transmite, aprende y decodifica código Morse en tiempo real con un manipulador virtual, codificador de texto y reproducción sincronizada.">
+    <meta property="og:image" content="og-cq-cq.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Interfaz de la aplicación CQ-CQ para transmitir y decodificar código Morse.">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="CQ-CQ — Aplicación de Código Morse">
+    <meta name="twitter:description" content="Manipulador telegráfico virtual, decodificador en tiempo real y codificador de texto en una sola aplicación.">
+    <meta name="twitter:image" content="og-cq-cq.png">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/png" href="public/favicon-96x96.png" sizes="96x96" />
+    <link rel="icon" type="image/svg+xml" href="public/favicon.svg" />
+    <link rel="shortcut icon" href="public/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="public/apple-touch-icon.png" />
+
+    <!-- Habilita el modo Web App en iOS -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <!-- Oculta la barra de estado superior (batería, hora) al abrir la app -->
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <!-- Título que aparecerá bajo el icono en la pantalla de inicio -->
+    <meta name="apple-mobile-web-app-title" content="CQ-CQ">
+
+    <link rel="manifest" href="public/manifest.json" />
+
+    <link rel="stylesheet" href="public/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+
+
+
+
+</head>
+<body>
+    <!-- Pantalla de carga (visible por defecto) -->
+    <div id="splash-screen">
+        <div class="spinner"></div> <!-- Tu animación de carga -->
+        <p>Cargando CQ-CQ...</p>
+    </div>
+
+    <header>
+        <h1>CQ-CQ</h1>
+        <button id="btn-settings" class="icon-btn" aria-label="Configuración">⚙️</button>
+    </header>
+
+    <!-- Panel de Configuración -->
+    <aside id="settings-panel" class="panel hidden">
+        <h2>Opciones</h2>
+        <br>
+        <div class="setting-group">
+            <label for="wpm-slider">Velocidad (WPM): <span id="wpm-val">20</span></label>
+            <input type="range" id="wpm-slider" min="5" max="30" value="20">
+        </div>
+        <div class="setting-group">
+            <label for="freq-slider">Frecuencia (Hz): <span id="freq-val">600</span></label>
+            <input type="range" id="freq-slider" min="400" max="1000" value="600" step="10">
+        </div>
+        <div class="setting-group">
+            <label for="vol-slider">Volumen: <span id="vol-val">80</span>%</label>
+            <input type="range" id="vol-slider" min="0" max="100" value="80">
+        </div>
+        <button id="close-settings">Cerrar</button>
+    </aside>
+
+    <main>
+        <!-- Navegación de Módulos -->
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="key">Transmitir (Key)</button>
+            <button class="tab-btn" data-tab="player">Reproducir (Player)</button>
+        </nav>
+
+        <!-- MÓDULO 1: Straight Key -->
+        <section id="tab-key" class="tab-content active">
+            <div class="key-container">
+                <div id="key-buffer" class="buffer-box" aria-label="Buffer de puntos y rayas"></div>
+                <div id="decoded-text" class="decoded-box" aria-label="Texto decodificado"></div>
+                <button id="btn-clear-key" class="clear-btn" aria-label="Limpiar buffer">
+                🗑️ BORRAR TEXTO
+                </button>
+                <button id="telegraph-key" class="key-button" aria-label="Manipulador telegráfico">
+                    <span class="key-label">PULSAR / ESPACIO</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- MÓDULO 2: Text Player -->
+        <section id="tab-player" class="tab-content">
+            <div class="player-container">
+                <textarea id="text-input" placeholder="Escribe tu mensaje aquí..." rows="4"></textarea>
+                
+                <div class="player-controls">
+                    <button id="btn-play" class="action-btn">▶ PLAY</button>
+                    <button id="btn-stop" class="action-btn stop" disabled>■ STOP</button>
+
+                    <button id="btn-download" class="action-btn download" aria-label="Descargar audio">
+                    Descargar audio
+                    </button>
+                    <button id="btn-clear-text" class="action-btn clear" aria-label="Limpiar texto">
+                    Borrar texto
+                    </button>                    
+
+                </div>
+
+                <div id="player-visualizer" class="visualizer-box" aria-label="Visualizador de carácter actual"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts Modularizados -->
+    <script src="public/js/morse-dict.js"></script>
+    <script src="public/js/audio-engine.js"></script>
+    <script src="public/js/module-key.js"></script>
+    <script src="public/js/module-player.js"></script>
+    <script src="public/js/pwabuilder-sw.js"></script>
+    <script src="public/js/app.js"></script>
+
+</body>
+</html>
