@@ -1,0 +1,35 @@
+CQ-CQ — Aplicación de Código Morse
+
+Autor: DFX
+Copyright (c) 2026 DFX. Todos los derechos reservados.
+
+1. Titularidad. El código fuente, el diseño, los textos, las imágenes y los
+   demás contenidos de este repositorio (en adelante, la «Obra») son
+   propiedad de DFX, salvo los componentes de terceros indicados en el
+   apartado 5.
+
+2. Uso permitido. Se permite consultar la Obra en este repositorio y
+   utilizar la aplicación publicada por el autor a través de un navegador.
+   Este permiso no transmite ningún derecho de propiedad intelectual.
+
+3. Usos no autorizados. Queda prohibido, sin autorización previa y por
+   escrito del autor, copiar, reproducir, modificar, traducir, distribuir,
+   publicar, comunicar públicamente, sublicenciar, vender o explotar de
+   cualquier otra forma la Obra, en todo o en parte, así como crear obras
+   derivadas de ella.
+
+4. Excepciones. Lo anterior no limita los derechos que la ley reconoce a
+   los usuarios ni los que los Términos de Servicio de GitHub conceden a sus
+   usuarios sobre los repositorios públicos.
+
+5. Componentes de terceros. Los siguientes componentes pertenecen a sus
+   respectivos titulares y se rigen por sus propias licencias. Este aviso no
+   reclama ningún derecho sobre ellos:
+   - JetBrains Mono, tipografía cargada desde Google Fonts.
+   - Workbox, biblioteca cargada desde los servidores de Google.
+   - La plantilla de PWABuilder en la que se basa
+     public/js/pwabuilder-sw.js.
+
+6. Ausencia de garantía. LA OBRA SE PROPORCIONA «TAL CUAL», SIN GARANTÍA DE
+   NINGÚN TIPO, EXPRESA O IMPLÍCITA. EN LA MEDIDA EN QUE LA LEY LO PERMITA,
+   EL AUTOR NO SERÁ RESPONSABLE DE LOS DAÑOS DERIVADOS DE SU USO.
