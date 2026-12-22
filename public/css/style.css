@@ -279,6 +279,16 @@ textarea {
     text-transform: uppercase;
 }
 
+/* Pie de página */
+.copyright {
+    margin-top: auto; /* Lo empuja al final de la pantalla */
+    padding: 1rem;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--text-dim);
+}
+
 /* Responsive */
 @media (max-width: 600px) {
     .player-controls {
